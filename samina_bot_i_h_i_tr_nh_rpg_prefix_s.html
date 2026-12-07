@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samina Bot • Đại Hải Trình RPG & Giải Trí (Prefix: S)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           1. BIẾN MÀU & CHẾ ĐỘ TỐI / SÁNG (CHỦ ĐẠO TÍM)
+           ===================================================================== */
+        :root {
+            --bg-page: #0c0617;
+            --bg-elevated: #140a26;
+            --bg-card: #1b0e33;
+            --bg-card-hover: #241344;
+            --bg-discord: #2b2d36;
+            --bg-discord-top: #1e2028;
+            --bg-embed: #23252e;
+            --bg-pill: rgba(168, 85, 247, 0.16);
+            --text-main: #f8f5ff;
+            --text-sub: #c7b8e8;
+            --text-muted: #9886be;
+            --border-subtle: rgba(192, 132, 252, 0.22);
+            --border-strong: rgba(216, 180, 254, 0.45);
+            --purple-500: #9333ea;
+            --purple-400: #a855f7;
+            --purple-300: #d8b4fe;
+            --cyan-glow: #2dd4bf;
+            --gold-accent: #fbbf24;
+            --emerald-accent: #22c55e;
+            --rose-accent: #fb7185;
+            --shadow-card: 0 18px 44px rgba(7, 3, 15, 0.55);
+            --grid-line: rgba(192, 132, 252, 0.055);
+        }
+
+        html.light-theme {
+            --bg-page: #f7f3ff;
+            --bg-elevated: #efe7ff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #faf6ff;
+            --bg-discord: #2b2d36;
+            --bg-discord-top: #1e2028;
+            --bg-embed: #23252e;
+            --bg-pill: rgba(147, 51, 234, 0.1);
+            --text-main: #1e1035;
+            --text-sub: #4c2a85;
+            --text-muted: #6d4aa6;
+            --border-subtle: rgba(126, 34, 206, 0.18);
+            --border-strong: rgba(126, 34, 206, 0.36);
+            --purple-500: #7e22ce;
+            --purple-400: #9333ea;
+            --purple-300: #6b21a8;
+            --shadow-card: 0 14px 32px rgba(88, 28, 135, 0.1);
+            --grid-line: rgba(126, 34, 206, 0.06);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.18), transparent 40%),
+                radial-gradient(circle at 86% 14%, rgba(126, 34, 206, 0.16), transparent 42%),
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: auto, auto, 38px 38px, 38px 38px;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+        }
+
+        /* =====================================================================
+           2. THANH ĐIỀU HƯỚNG STICKY (PHONG CÁCH HIỆN ĐẠI KANABOT.XYZ)
+           ===================================================================== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 45;
+            background: rgba(12, 6, 23, 0.82);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: background-color 0.25s ease;
+        }
+
+        html.light-theme .topbar {
+            background: rgba(247, 243, 255, 0.86);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 68px;
+        }
+
+        .brand-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 1.05rem;
+        }
+
+        .avatar-circle-sm {
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            border: 2px solid var(--purple-400);
+            display: block;
+            flex-shrink: 0;
+            background: #1b102f;
+        }
+
+        .prefix-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 8px;
+            border-radius: 7px;
+            font-family: "Space Grotesk", monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #f5d0fe;
+            background: linear-gradient(135deg, #7e22ce, #a855f7);
+            border: 1px solid rgba(240, 171, 252, 0.45);
+        }
+
+        .nav-menu {
+            display: none;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .nav-menu a {
+            color: var(--text-sub);
+            text-decoration: none;
+            transition: color 0.18s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--text-main);
+        }
+
+        @media (min-width: 900px) {
+            .nav-menu {
+                display: flex;
+            }
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 38px;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-card-hover);
+        }
+
+        .btn-invite {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 38px;
+            padding: 0 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(233, 213, 255, 0.4);
+            background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(147, 51, 234, 0.35);
+            transition: transform 0.16s ease, filter 0.2s ease;
+        }
+
+        .btn-invite:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .mobile-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        @media (min-width: 900px) {
+            .mobile-toggle-btn {
+                display: none;
+            }
+        }
+
+        .mobile-drawer {
+            display: none;
+            border-top: 1px solid var(--border-subtle);
+            background: var(--bg-elevated);
+            padding: 12px 16px 16px;
+        }
+
+        .mobile-drawer.open {
+            display: block;
+        }
+
+        .mobile-drawer a {
+            display: block;
+            padding: 9px 10px;
+            border-radius: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .mobile-drawer a:hover {
+            background: var(--bg-pill);
+        }
+
+        /* =====================================================================
+           3. HERO 2 CỘT HIỆN ĐẠI
+           ===================================================================== */
+        .hero {
+            padding: 46px 0 36px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        @media (min-width: 960px) {
+            .hero-grid {
+                grid-template-columns: 1.22fr 0.78fr;
+                gap: 36px;
+            }
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--bg-pill);
+            border: 1px solid var(--border-strong);
+            color: var(--text-sub);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .hero-h1 {
+            margin: 0 0 14px;
+            font-size: clamp(2.05rem, 4.6vw, 3.2rem);
+            line-height: 1.13;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
+        }
+
+        .hero-gradient-txt {
+            background: linear-gradient(95deg, #c084fc 0%, #e879f9 55%, #a855f7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        html.light-theme .hero-gradient-txt {
+            background: linear-gradient(95deg, #6b21a8 0%, #a21caf 60%, #7e22ce 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-p {
+            margin: 0 0 22px;
+            font-size: 1rem;
+            color: var(--text-sub);
+            max-width: 600px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .btn-outline-purple {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 11px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-outline-purple:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-1px);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 540px;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 12px 14px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .metric-val {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .metric-lbl {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Cột phải Hero: Thẻ Samina */
+        .profile-showcase {
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .profile-top-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .hero-avatar-ring {
+            width: 84px;
+            height: 84px;
+            border-radius: 9999px;
+            padding: 3px;
+            background: linear-gradient(135deg, #c084fc, #2dd4bf);
+            flex-shrink: 0;
+        }
+
+        .hero-avatar-canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            display: block;
+            background: #1b102f;
+        }
+
+        .online-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #4ade80;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 5px;
+        }
+
+        .online-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: #22c55e;
+        }
+
+        .profile-name {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .profile-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .status-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 12px;
+        }
+
+        .status-pill {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 9px;
+            background: var(--bg-pill);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-sub);
+        }
+
+        /* =====================================================================
+           4. CÁC KHU VỰC CHUNG (TÍNH NĂNG, LỘ TRÌNH, TRA CỨU, XEM THỬ, BẮT ĐẦU)
+           ===================================================================== */
+        .sec {
+            padding: 44px 0;
+        }
+
+        .sec-head {
+            margin-bottom: 22px;
+        }
+
+        .sec-tag {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--purple-400);
+            margin-bottom: 5px;
+        }
+
+        .sec-title {
+            margin: 0;
+            font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .sec-desc {
+            margin: 6px 0 0;
+            font-size: 0.94rem;
+            color: var(--text-sub);
+            max-width: 680px;
+        }
+
+        /* 6 thẻ tính năng */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .feature-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-strong);
+            background: var(--bg-card-hover);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: var(--bg-pill);
+            border: 1px solid var(--border-strong);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-box h3 {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .feature-box p {
+            margin: 0;
+            font-size: 0.86rem;
+            color: var(--text-sub);
+        }
+
+        /* Lộ trình cuộn ngang */
+        .roadmap-track {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scroll-snap-type: x proximity;
+        }
+
+        .roadmap-step {
+            flex: 0 0 265px;
+            scroll-snap-align: start;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .step-num {
+            display: inline-block;
+            font-family: "Space Grotesk", monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--bg-pill);
+            color: var(--purple-300);
+            border: 1px solid var(--border-strong);
+            margin-bottom: 10px;
+        }
+
+        html.light-theme .step-num {
+            color: var(--purple-500);
+        }
+
+        .roadmap-step h3 {
+            margin: 0 0 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .roadmap-step p {
+            margin: 0;
+            font-size: 0.84rem;
+            color: var(--text-sub);
+        }
+
+        /* =====================================================================
+           5. TRA CỨU LỆNH ĐẦY ĐỦ (THEO CÁC ẢNH SHELP)
+           ===================================================================== */
+        .cmd-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media (min-width: 820px) {
+            .cmd-controls {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .filter-btn {
+            padding: 7px 13px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-sub);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-main);
+            border-color: var(--border-strong);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #7e22ce, #a855f7);
+            color: #ffffff;
+            border-color: rgba(240, 171, 252, 0.5);
+        }
+
+        .cmd-search-box {
+            width: 100%;
+            max-width: 320px;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.88rem;
+            outline: none;
+        }
+
+        .cmd-search-box::placeholder {
+            color: var(--text-muted);
+        }
+
+        .cmd-list-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .cmd-list-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 980px) {
+            .cmd-list-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .cmd-item-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .cmd-item-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+            background: var(--bg-card-hover);
+        }
+
+        .cmd-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .cmd-code-pill {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 7px;
+            background: var(--bg-pill);
+            border: 1px solid var(--border-strong);
+            color: var(--purple-300);
+            word-break: break-word;
+        }
+
+        html.light-theme .cmd-code-pill {
+            color: var(--purple-500);
+        }
+
+        .copy-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .cmd-item-desc {
+            margin: 0;
+            font-size: 0.84rem;
+            color: var(--text-sub);
+        }
+
+        .cmd-item-group {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--purple-400);
+        }
+
+        /* =====================================================================
+           6. XEM THỬ TRỰC TIẾP (SB / SBATTLE + CANVAS KẾT QUẢ & SHELPE)
+           ===================================================================== */
+        .preview-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .preview-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .preview-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .discord-shell {
+            background: var(--bg-discord);
+            border: 1px solid var(--border-strong);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+
+        .discord-header {
+            background: var(--bg-discord-top);
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #f3f4f6;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .discord-chat-area {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .discord-chat-area {
+                padding: 22px;
+            }
+        }
+
+        .chat-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .user-bubble-avt {
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .chat-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .chat-author-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 4px;
+        }
+
+        .chat-user-name {
+            color: #fda4af;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+
+        .chat-role-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 5px;
+            background: rgba(244, 114, 182, 0.2);
+            color: #fbcfe8;
+        }
+
+        .chat-time {
+            font-size: 0.72rem;
+            color: #9ca3af;
+        }
+
+        .chat-cmd-text {
+            margin: 0;
+            color: #ffffff;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 700;
+            font-size: 0.94rem;
+        }
+
+        .chat-bot-name {
+            color: #d8b4fe;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+
+        .chat-app-badge {
+            background: #5865f2;
+            color: #ffffff;
+            font-size: 0.64rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .discord-embed-card {
+            background: var(--bg-embed);
+            border-left: 4px solid #22c55e;
+            border-radius: 4px 12px 12px 4px;
+            padding: 14px;
+            max-width: 840px;
+            color: #f3f4f6;
+        }
+
+        @media (min-width: 640px) {
+            .discord-embed-card {
+                padding: 16px;
+            }
+        }
+
+        .battle-canvas-wrap {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            background: #101622;
+            margin: 10px 0;
+        }
+
+        .battle-canvas-el {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .battle-log-box {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            margin-top: 8px;
+        }
+
+        .battle-win-summary {
+            margin-top: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: #ffffff;
+        }
+
+        /* =====================================================================
+           7. 3 BƯỚC BẮT ĐẦU NHANH + BANNER HÀNH ĐỘNG
+           ===================================================================== */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .steps-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .step-index {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #7e22ce, #a855f7);
+            color: #ffffff;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .step-card h3 {
+            margin: 0 0 6px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .step-card p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+
+        .cta-banner {
+            margin-top: 22px;
+            background: linear-gradient(135deg, rgba(126, 34, 206, 0.28), rgba(168, 85, 247, 0.16));
+            border: 1px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .cta-banner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .cta-banner h3 {
+            margin: 0 0 4px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .cta-banner p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--text-sub);
+        }
+
+        /* =====================================================================
+           8. TUÂN THỦ TOS & PRIVACY POLICY + FOOTER 3 CỘT + MODAL
+           ===================================================================== */
+        .compliance-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .compliance-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .compliance-item {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 13px;
+            padding: 14px;
+        }
+
+        .compliance-item h3 {
+            margin: 0 0 6px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .compliance-item p {
+            margin: 0;
+            font-size: 0.84rem;
+            color: var(--text-sub);
+        }
+
+        .main-footer {
+            margin-top: 24px;
+            border-top: 1px solid var(--border-subtle);
+            background: var(--bg-elevated);
+            padding: 36px 0 24px;
+        }
+
+        .footer-cols {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        @media (min-width: 768px) {
+            .footer-cols {
+                grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            }
+        }
+
+        .footer-col-title {
+            margin: 0 0 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .footer-links-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-size: 0.84rem;
+        }
+
+        .footer-links-list a,
+        .footer-modal-trigger {
+            color: var(--text-sub);
+            text-decoration: none;
+            background: none;
+            border: none;
+            padding: 0;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .footer-links-list a:hover,
+        .footer-modal-trigger:hover {
+            color: var(--text-main);
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            padding-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Modal pháp lý */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(8, 3, 16, 0.76);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 620px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 14px;
+        }
+
+        .modal-top h3 {
+            margin: 0;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .modal-body-copy p {
+            margin: 0 0 10px;
+            font-size: 0.88rem;
+            color: var(--text-sub);
+        }
+
+        .modal-body-copy ul {
+            margin: 0 0 10px;
+            padding-left: 18px;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+
+        .modal-body-copy li {
+            margin-bottom: 6px;
+        }
+
+        /* Toast sao chép */
+        .toast-msg {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 70;
+            background: #241344;
+            color: #ffffff;
+            border: 1px solid #d8b4fe;
+            border-radius: 11px;
+            padding: 10px 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- =====================================================================
+         1. THANH ĐIỀU HƯỚNG STICKY
+         ===================================================================== -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="#top" class="brand-wrap">
+                <canvas data-samina-avt width="84" height="84" aria-label="Avatar Samina" class="avatar-circle-sm"></canvas>
+                <span>Samina</span>
+                <span class="prefix-badge">Prefix S</span>
+            </a>
+
+            <nav class="nav-menu" aria-label="Điều hướng chính">
+                <a href="#features">Tính năng</a>
+                <a href="#roadmap">Lộ trình</a>
+                <a href="#commands">Tra cứu lệnh</a>
+                <a href="#preview">Xem thử</a>
+                <a href="#quickstart">Bắt đầu</a>
+            </nav>
+
+            <div class="topbar-actions">
+                <button type="button" id="theme-toggle-btn" class="icon-btn" onclick="toggleThemeMode()" aria-label="Chuyển chế độ Tối hoặc Sáng">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-label" style="margin-left:5px;">Tối</span>
+                </button>
+                <a href="#quickstart" class="btn-invite">Mời Bot</a>
+                <button type="button" class="mobile-toggle-btn" onclick="toggleMobileMenu()" aria-label="Mở menu điều hướng">☰</button>
+            </div>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer">
+            <a href="#features" onclick="closeMobileMenu()">Tính năng</a>
+            <a href="#roadmap" onclick="closeMobileMenu()">Lộ trình Đại Hải Trình</a>
+            <a href="#commands" onclick="closeMobileMenu()">Tra cứu lệnh (Shelp)</a>
+            <a href="#preview" onclick="closeMobileMenu()">Xem thử Sb / Sbattle</a>
+            <a href="#quickstart" onclick="closeMobileMenu()">Bắt đầu nhanh</a>
+            <a href="#compliance" onclick="closeMobileMenu()">ToS &amp; Privacy Policy</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- =====================================================================
+             2. HERO 2 CỘT HIỆN ĐẠI
+             ===================================================================== -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="hero-eyebrow">
+                        <span>⚓ Đại Hải Trình RPG</span>
+                        <span class="prefix-badge">S</span>
+                        <span>Tiếng Việt</span>
+                    </div>
+                    <h1 class="hero-h1">
+                        Khám Phá Đại Hải Trình Cùng <span class="hero-gradient-txt">Samina Bot</span>
+                    </h1>
+                    <p class="hero-p">
+                        Bot Discord phiêu lưu RPG &amp; giải trí mang sắc tím huyền bí với tiền tố lệnh <strong>S</strong>: chọn đảo, săn quái và Boss bí mật bằng <strong>Sb</strong> / <strong>Sbattle</strong>, quay Trái Ác Quỷ, nâng chỉ số, kết đôi xã hội và giải trí cùng bạn bè.
+                    </p>
+                    <div class="hero-cta-row">
+                        <a href="#quickstart" class="btn-invite" style="height:44px;padding:0 20px;font-size:0.92rem;">
+                            🚀 Mời Bot vào Server
+                        </a>
+                        <a href="#commands" class="btn-outline-purple">
+                            📜 Xem tất cả lệnh
+                        </a>
+                    </div>
+                    <div class="metric-grid">
+                        <div class="metric-card">
+                            <div class="metric-val">Prefix S</div>
+                            <div class="metric-lbl">Tiền tố lệnh nhanh</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-val">5 Nhóm</div>
+                            <div class="metric-lbl">Danh mục Shelp đầy đủ</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-val">24/7</div>
+                            <div class="metric-lbl">Uptime &amp; phản hồi ổn định</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thẻ nhân vật Samina với Avatar Canvas 2D -->
+                <aside class="profile-showcase" aria-label="Hồ sơ Samina">
+                    <div class="profile-top-row">
+                        <div class="hero-avatar-ring">
+                            <canvas data-samina-avt width="168" height="168" aria-label="Chân dung Samina" class="hero-avatar-canvas"></canvas>
+                        </div>
+                        <div>
+                            <div class="online-pill">
+                                <span class="online-dot"></span>
+                                <span>Trực tuyến</span>
+                            </div>
+                            <h2 class="profile-name">Samina</h2>
+                            <div class="profile-meta">Prefix <strong>S</strong> • #dai-hai-trinh</div>
+                        </div>
+                    </div>
+
+                    <p style="margin:0;font-size:0.86rem;color:var(--text-sub);">
+                        Hoa tiêu dẫn lối trên từng hòn đảo — hỗ trợ chiến đấu <code>Sb</code> / <code>Sbattle</code>, quay trái ác quỷ <code>Sgacha taq</code>, mở khóa Haki <code>Shaki</code> và minigame <code>Sbj</code> / <code>Scf</code>.
+                    </p>
+
+                    <div class="status-pills">
+                        <span class="status-pill">⚔️ Sb / Sbattle</span>
+                        <span class="status-pill">🍎 Trái Ác Quỷ</span>
+                        <span class="status-pill">⚡ Haki Lv.250</span>
+                        <span class="status-pill">🎲 Blackjack &amp; Coin</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. KHU VỰC TÍNH NĂNG (6 THẺ LƯỚI RESPONSIVE)
+             ===================================================================== -->
+        <section id="features" class="sec">
+            <div class="container">
+                <div class="sec-head">
+                    <div class="sec-tag">Tính năng nổi bật</div>
+                    <h2 class="sec-title">Hệ Thống Phiêu Lưu RPG Toàn Diện</h2>
+                    <p class="sec-desc">
+                        Mọi thao tác diễn ra mượt mà ngay trong khung chat Discord chỉ với tiền tố <strong>S</strong>.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <article class="feature-box">
+                        <div class="feature-icon">⚔️</div>
+                        <h3>Chiến Đấu &amp; Quái Biển (Sb / Sbattle)</h3>
+                        <p>
+                            Khiêu chiến quái vật theo lượt với <code>Sb</code>, <code>Sbattle</code> hoặc <code>Sfight</code>, xem thống kê sát thương từng lượt và nhận EXP cùng tiền thưởng.
+                        </p>
+                    </article>
+
+                    <article class="feature-box">
+                        <div class="feature-icon">🗺️</div>
+                        <h3>Bản Đồ &amp; Haki</h3>
+                        <p>
+                            Chọn đảo bằng <code>Smap</code>, chọn bãi quái <code>Sbaiquai</code>, săn Boss bí mật Đảo Sa Mạc <code>Sboss</code> và thức tỉnh Haki khi đạt Level 250 + hạ 400 quái.
+                        </p>
+                    </article>
+
+                    <article class="feature-box">
+                        <div class="feature-icon">🍎</div>
+                        <h3>Túi Đồ, Vũ Khí &amp; Trái Ác Quỷ</h3>
+                        <p>
+                            Quản lý túi đồ <code>Sinv</code>, mua sắm <code>Sshop</code> / <code>Smua</code>, chế tạo <code>Schetao</code>, trang bị <code>Strangbi</code> và quay trái <code>Sgacha taq</code>.
+                        </p>
+                    </article>
+
+                    <article class="feature-box">
+                        <div class="feature-icon">💍</div>
+                        <h3>Xã Hội &amp; Hôn Nhân</h3>
+                        <p>
+                            Cầu hôn <code>Scauhon @user</code>, thẻ đôi <code>Smarry</code>, tương tác <code>Skiss</code> / <code>Shug</code> cùng PvP <code>Spvp @user</code> gắn kết cộng đồng.
+                        </p>
+                    </article>
+
+                    <article class="feature-box">
+                        <div class="feature-icon">🃏</div>
+                        <h3>Cờ Bạc &amp; Sự Kiện</h3>
+                        <p>
+                            Chơi Blackjack <code>Sbj</code> với Quản Trò Hải Tặc, tung đồng xu 50/50 <code>Scf</code>, tổ chức giveaway <code>Sgastart</code> và đổi mã quà <code>Scode</code>.
+                        </p>
+                    </article>
+
+                    <article class="feature-box">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Quản Trị &amp; Tiện Ích</h3>
+                        <p>
+                            Kiểm tra hồ sơ <code>Shoso</code> / <code>Shs</code>, nâng chỉ số <code>Schiso</code>, bật/tắt lệnh theo kênh <code>Sdisable</code> / <code>Senable</code> và xem thống kê <code>Sinfo</code>.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. KHU VỰC LỘ TRÌNH ĐẠI HẢI TRÌNH (CUỘN NGANG)
+             ===================================================================== -->
+        <section id="roadmap" class="sec">
+            <div class="container">
+                <div class="sec-head">
+                    <div class="sec-tag">Hành trình biển cả</div>
+                    <h2 class="sec-title">Lộ Trình Phiêu Lưu Đại Hải Trình</h2>
+                    <p class="sec-desc">
+                        Kéo ngang để khám phá các cột mốc phát triển từ tân binh đến khi làm chủ biển lớn.
+                    </p>
+                </div>
+
+                <div class="roadmap-track" tabindex="0" aria-label="Lộ trình Đại Hải Trình cuộn ngang">
+                    <div class="roadmap-step">
+                        <span class="step-num">CHẶNG 01</span>
+                        <h3>Tân Binh Đại Hải Trình</h3>
+                        <p>Gia nhập bằng <code>Sgianhap</code>, điểm danh <code>Sdaily</code> và xem hồ sơ <code>Shoso</code> / <code>Shs</code>.</p>
+                    </div>
+                    <div class="roadmap-step">
+                        <span class="step-num">CHẶNG 02</span>
+                        <h3>Đảo Khởi Đầu</h3>
+                        <p>Chọn đảo <code>Smap</code>, chọn bãi <code>Sbaiquai</code> và luyện tay đánh quái bằng <code>Sb</code> / <code>Sbattle</code>.</p>
+                    </div>
+                    <div class="roadmap-step">
+                        <span class="step-num">CHẶNG 03</span>
+                        <h3>Vũ Khí &amp; Trái Ác Quỷ</h3>
+                        <p>Nâng chỉ số <code>Schiso</code>, trang bị <code>Strangbi</code>, chế tạo <code>Schetao</code> và quay <code>Sgacha taq</code>.</p>
+                    </div>
+                    <div class="roadmap-step">
+                        <span class="step-num">CHẶNG 04</span>
+                        <h3>Đảo Sa Mạc &amp; Boss Bí Mật</h3>
+                        <p>Kiểm tra và đối đầu Boss bí mật tại Đảo Sa Mạc bằng lệnh <code>Sboss</code> để săn thưởng lớn.</p>
+                    </div>
+                    <div class="roadmap-step">
+                        <span class="step-num">CHẶNG 05</span>
+                        <h3>Thức Tỉnh Haki &amp; PvP</h3>
+                        <p>Đạt Level 250 và hạ 400 quái để mở <code>Shaki</code>, sẵn sàng ghép trận hoặc thách đấu <code>Spvp @user</code>.</p>
+                    </div>
+                    <div class="roadmap-step">
+                        <span class="step-num">CHẶNG 06</span>
+                        <h3>Chinh Phục Tân Thế Giới</h3>
+                        <p>Hoàn thiện bộ trang bị, Trái Ác Quỷ, thẻ đôi <code>Smarry</code> và tranh tài cùng thuyền viên toàn server.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. KHU VỰC TRA CỨU LỆNH ĐẦY ĐỦ (THEO CÁC ẢNH SHELPE)
+             ===================================================================== -->
+        <section id="commands" class="sec">
+            <div class="container">
+                <div class="sec-head">
+                    <div class="sec-tag">Danh mục Shelp • Prefix S</div>
+                    <h2 class="sec-title">Tra Cứu Toàn Bộ Lệnh Samina</h2>
+                    <p class="sec-desc">
+                        Lọc theo từng mục trong bảng hướng dẫn <code>Shelp</code> hoặc gõ từ khóa để tìm nhanh. Bấm vào thẻ lệnh để sao chép.
+                    </p>
+                </div>
+
+                <div class="cmd-controls">
+                    <div id="filter-pills" class="filter-pills" role="tablist" aria-label="Bộ lọc nhóm lệnh"></div>
+                    <input
+                        id="cmd-search-input"
+                        type="search"
+                        class="cmd-search-box"
+                        placeholder="Tìm lệnh như Sbattle, Sgacha, Sbj..."
+                        aria-label="Tìm kiếm lệnh"
+                        oninput="handleCmdSearch(this.value)"
+                    >
+                </div>
+
+                <div id="cmd-list-grid" class="cmd-list-grid"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. KHU VỰC XEM THỬ TRỰC TIẾP (SB / SBATTLE & SHELPE)
+             ===================================================================== -->
+        <section id="preview" class="sec">
+            <div class="container">
+                <div class="sec-head">
+                    <div class="sec-tag">Mô phỏng tương tác</div>
+                    <h2 class="sec-title">Xem Thử Phản Hồi Bot Trên Discord</h2>
+                    <p class="sec-desc">
+                        Chuyển giữa thẻ trận chiến <code>Sb</code> / <code>Sbattle</code> và bảng hướng dẫn <code>Shelp</code>.
+                    </p>
+                </div>
+
+                <div class="preview-toolbar">
+                    <div class="preview-tabs">
+                        <button type="button" id="tab-battle" class="filter-btn active" onclick="switchPreviewMode('battle')">
+                            ⚔️ Chiến đấu (Sb / Sbattle)
+                        </button>
+                        <button type="button" id="tab-help" class="filter-btn" onclick="switchPreviewMode('help')">
+                            📖 Hướng dẫn (Shelp)
+                        </button>
+                    </div>
+
+                    <div id="battle-sim-controls" class="preview-actions">
+                        <button type="button" class="icon-btn" onclick="cycleEnemyTarget()">
+                            🔄 Đổi quái
+                        </button>
+                        <button type="button" class="btn-invite" onclick="replayBattleSimulation()">
+                            ▶ Chạy lại trận
+                        </button>
+                    </div>
+                </div>
+
+                <div class="discord-shell">
+                    <div class="discord-header">
+                        <span># 🏴‍☠️┃ĐẠI-HẢI-TRÌNH-2</span>
+                        <span class="prefix-badge">Prefix: S</span>
+                    </div>
+
+                    <div id="preview-discord-body" class="discord-chat-area"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. KHU VỰC BẮT ĐẦU NHANH (3 BƯỚC) + BANNER HÀNH ĐỘNG
+             ===================================================================== -->
+        <section id="quickstart" class="sec">
+            <div class="container">
+                <div class="sec-head">
+                    <div class="sec-tag">Bắt đầu nhanh</div>
+                    <h2 class="sec-title">3 Bước Ra Khơi Cùng Samina</h2>
+                    <p class="sec-desc">
+                        Chỉ mất chưa tới một phút để khởi động hành trình phiêu lưu cho máy chủ của bạn.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-index">1</div>
+                        <h3>Mời bot vào server</h3>
+                        <p>
+                            Thêm Samina vào máy chủ Discord với quyền gửi tin nhắn, nhúng embed và quản lý lệnh theo kênh (<code>Sdisable</code> / <code>Senable</code>).
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-index">2</div>
+                        <h3>Gia nhập &amp; chọn đảo</h3>
+                        <p>
+                            Dùng <code>Sgianhap</code> để bắt đầu hành trình, mở <code>Smap</code> chọn đảo và dùng <code>Sbaiquai</code> chọn bãi quái phù hợp.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-index">3</div>
+                        <h3>Chiến đấu &amp; quay thưởng</h3>
+                        <p>
+                            Đánh quái bằng <code>Sb</code> / <code>Sbattle</code>, quay trái ác quỷ <code>Sgacha taq</code> và thư giãn với <code>Sbj</code> / <code>Scf</code>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="cta-banner">
+                    <div>
+                        <h3>Sẵn sàng mở ra Đại Hải Trình cho cộng đồng của bạn?</h3>
+                        <p>Sao chép nhanh lệnh <code>Shelp</code> hoặc <code>Sb</code> để dùng ngay khi bot vào kênh.</p>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                        <button type="button" class="btn-outline-purple" onclick="copyTextValue('Shelp')">
+                            📋 Chép lệnh Shelp
+                        </button>
+                        <button type="button" class="btn-invite" style="height:42px;padding:0 18px;" onclick="copyTextValue('Sb')">
+                            ⚔️ Chép lệnh Sb
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             8. KHU VỰC TUÂN THỦ TOS & PRIVACY POLICY TRƯỚC FOOTER
+             ===================================================================== -->
+        <section id="compliance" class="sec">
+            <div class="container">
+                <div class="compliance-box">
+                    <div class="sec-tag">Tuân thủ &amp; Quyền riêng tư</div>
+                    <h2 class="sec-title">Tuân Thủ ToS &amp; Chính Sách Quyền Riêng Tư</h2>
+                    <p class="sec-desc">
+                        Samina cam kết vận hành tuân thủ Điều khoản Dịch vụ Discord (Discord Terms of Service) và Chính sách Nhà phát triển (Developer Policy).
+                    </p>
+
+                    <div class="compliance-grid">
+                        <div class="compliance-item">
+                            <h3>Điều Khoản Sử Dụng (ToS)</h3>
+                            <p>
+                                Người dùng không sử dụng selfbot, macro tự động, spam lệnh hoặc khai thác lỗi để trục lợi tiến trình RPG hay minigame.
+                            </p>
+                        </div>
+                        <div class="compliance-item">
+                            <h3>Dữ Liệu Lưu Trữ (Privacy)</h3>
+                            <p>
+                                Chỉ lưu ID người dùng Discord và dữ liệu trò chơi (cấp độ, chỉ số, túi đồ, Trái Ác Quỷ, Boss/Haki, hôn nhân, kết quả chơi).
+                            </p>
+                        </div>
+                        <div class="compliance-item">
+                            <h3>Quyền Kiểm Soát &amp; Xóa Dữ Liệu</h3>
+                            <p>
+                                Quản trị viên kênh có thể bật/tắt lệnh qua <code>Sdisable</code> / <code>Senable</code>; người chơi có thể yêu cầu xóa dữ liệu hồ sơ bất kỳ lúc nào.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER 3 CỘT + PHÁP LÝ + MODAL
+         ===================================================================== -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-cols">
+                <div>
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                        <canvas data-samina-avt width="80" height="80" aria-label="Avatar Samina Footer" class="avatar-circle-sm"></canvas>
+                        <div>
+                            <div style="font-weight:800;font-size:1rem;color:var(--text-main);">Samina Bot</div>
+                            <div style="font-size:0.78rem;color:var(--text-muted);">Prefix <strong>S</strong> • Đại Hải Trình RPG</div>
+                        </div>
+                    </div>
+                    <p style="margin:0;font-size:0.83rem;color:var(--text-sub);max-width:300px;">
+                        Trải nghiệm phiêu lưu biển cả, săn Boss, quay trái ác quỷ và giải trí cùng cộng đồng Discord.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Khám phá</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#features">Tính năng RPG</a></li>
+                        <li><a href="#roadmap">Lộ trình hải trình</a></li>
+                        <li><a href="#commands">Tra cứu lệnh Shelp</a></li>
+                        <li><a href="#preview">Xem thử Sb / Sbattle</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Cộng đồng</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#quickstart">3 bước bắt đầu</a></li>
+                        <li><button type="button" class="footer-modal-trigger" onclick="copyTextValue('Sgianhap')">Lệnh Sgianhap</button></li>
+                        <li><button type="button" class="footer-modal-trigger" onclick="copyTextValue('Shelp')">Lệnh Shelp</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Pháp lý</h3>
+                    <ul class="footer-links-list">
+                        <li><button type="button" class="footer-modal-trigger" onclick="openPolicyModal('tos')">Terms of Service (ToS)</button></li>
+                        <li><button type="button" class="footer-modal-trigger" onclick="openPolicyModal('privacy')">Privacy Policy</button></li>
+                        <li><a href="#compliance">Tuân thủ Discord ToS</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="current-year">2026</span> Samina Bot. Tuân thủ Discord Terms of Service &amp; Developer Policy.</span>
+                <span>Tiền tố mặc định: <strong>S</strong></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal ToS & Privacy Policy -->
+    <div id="policy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" onclick="handleModalBackdrop(event)">
+        <div class="modal-panel">
+            <div class="modal-top">
+                <h3 id="policy-modal-title">Điều Khoản Sử Dụng (ToS)</h3>
+                <button type="button" class="icon-btn" onclick="closePolicyModal()">Đóng</button>
+            </div>
+            <div id="policy-modal-body" class="modal-body-copy"></div>
+        </div>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            /* =================================================================
+               1. HÀM VẼ AVATAR SAMINA BẰNG CANVAS 2D (DÙNG CHUNG TOÀN TRANG)
+               Theo ảnh 1000026683.jpg: tóc tím dài uốn lượn, 2 vệt sáng xanh
+               ngọc neon trên tóc, mắt vàng cam ấm áp nhìn nhẹ nhàng, cánh tay
+               tựa lên mặt phẳng sáng, vịt cao su vàng nhỏ và bàn tay đưa tới.
+               ================================================================= */
+            function paintSaminaAvatar(canvas) {
+                if (!canvas || typeof canvas.getContext !== "function") return;
+                const ctx = canvas.getContext("2d");
+                if (!ctx) return;
+
+                const w = canvas.width || 120;
+                const h = canvas.height || 120;
+
+                ctx.save();
+                ctx.clearRect(0, 0, w, h);
+
+                // Nền căn phòng sáng ấm với ánh chiếu từ trên
+                const bgGrad = ctx.createRadialGradient(
+                    w * 0.44, h * 0.22, w * 0.04,
+                    w * 0.50, h * 0.50, w * 0.74
+                );
+                bgGrad.addColorStop(0, "#faf4ea");
+                bgGrad.addColorStop(0.55, "#d2bed6");
+                bgGrad.addColorStop(1, "#4a3369");
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Đường chia gạch/tường nhạt
+                ctx.strokeStyle = "rgba(68, 48, 94, 0.2)";
+                ctx.lineWidth = Math.max(1, w * 0.011);
+                ctx.beginPath();
+                ctx.moveTo(w * 0.30, 0);
+                ctx.lineTo(w * 0.30, h * 0.74);
+                ctx.moveTo(w * 0.70, 0);
+                ctx.lineTo(w * 0.70, h * 0.74);
+                ctx.moveTo(0, h * 0.38);
+                ctx.lineTo(w, h * 0.38);
+                ctx.stroke();
+
+                // Thành / mặt phẳng sáng phía dưới và cánh tay
+                ctx.fillStyle = "#efe6da";
+                ctx.fillRect(0, h * 0.72, w, h * 0.28);
+
+                ctx.fillStyle = "#f5c4ae";
+                ctx.beginPath();
+                ctx.ellipse(w * 0.48, h * 0.72, w * 0.47, h * 0.09, -0.04, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Tóc tím dài phía sau
+                ctx.fillStyle = "#48237c";
+                ctx.beginPath();
+                ctx.ellipse(w * 0.47, h * 0.47, w * 0.36, h * 0.31, -0.18, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(w * 0.21, h * 0.45);
+                ctx.quadraticCurveTo(w * 0.11, h * 0.70, w * 0.19, h * 0.92);
+                ctx.lineTo(w * 0.31, h * 0.92);
+                ctx.quadraticCurveTo(w * 0.27, h * 0.68, w * 0.33, h * 0.52);
+                ctx.closePath();
+                ctx.fill();
+
+                // Khuôn mặt nghiêng ấm áp
+                ctx.fillStyle = "#f9d0bc";
+                ctx.beginPath();
+                ctx.ellipse(w * 0.50, h * 0.47, w * 0.23, h * 0.20, -0.24, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Má ửng hồng dịu
+                ctx.fillStyle = "rgba(244, 114, 142, 0.26)";
+                ctx.beginPath();
+                ctx.ellipse(w * 0.39, h * 0.53, w * 0.055, h * 0.032, -0.22, 0, Math.PI * 2);
+                ctx.ellipse(w * 0.60, h * 0.45, w * 0.05, h * 0.03, -0.22, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Đôi mắt vàng cam ấm áp nhìn nhẹ nhàng
+                function drawAmberEye(cx, cy, rx, ry, angle) {
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.rotate(angle);
+
+                    const eyeGrad = ctx.createLinearGradient(0, -ry, 0, ry);
+                    eyeGrad.addColorStop(0, "#fde047");
+                    eyeGrad.addColorStop(0.55, "#f59e0b");
+                    eyeGrad.addColorStop(1, "#c2410c");
+                    ctx.fillStyle = eyeGrad;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = "#5c2209";
+                    ctx.beginPath();
+                    ctx.ellipse(rx * 0.14, 0, rx * 0.39, ry * 0.65, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = "#fffbeb";
+                    ctx.beginPath();
+                    ctx.arc(-rx * 0.22, -ry * 0.22, Math.max(1.2, rx * 0.22), 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = "#351754";
+                    ctx.lineWidth = Math.max(1.3, w * 0.02);
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, rx, ry, 0, 0.12, Math.PI - 0.12);
+                    ctx.stroke();
+
+                    ctx.restore();
+                }
+
+                drawAmberEye(w * 0.41, h * 0.47, w * 0.062, h * 0.042, -0.26);
+                drawAmberEye(w * 0.58, h * 0.40, w * 0.056, h * 0.038, -0.20);
+
+                // Nụ cười nhẹ
+                ctx.strokeStyle = "#8b3dff";
+                ctx.lineWidth = Math.max(1.2, w * 0.016);
+                ctx.lineCap = "round";
+                ctx.beginPath();
+                ctx.arc(w * 0.51, h * 0.54, w * 0.042, 0.15 * Math.PI, 0.8 * Math.PI);
+                ctx.stroke();
+
+                // Mái tóc tím phủ trán và lọn tóc uốn
+                ctx.fillStyle = "#5b2999";
+                ctx.beginPath();
+                ctx.moveTo(w * 0.20, h * 0.44);
+                ctx.quadraticCurveTo(w * 0.25, h * 0.13, w * 0.63, h * 0.17);
+                ctx.quadraticCurveTo(w * 0.79, h * 0.23, w * 0.74, h * 0.52);
+                ctx.quadraticCurveTo(w * 0.66, h * 0.34, w * 0.54, h * 0.35);
+                ctx.quadraticCurveTo(w * 0.44, h * 0.26, w * 0.33, h * 0.44);
+                ctx.quadraticCurveTo(w * 0.27, h * 0.64, w * 0.25, h * 0.86);
+                ctx.lineTo(w * 0.16, h * 0.84);
+                ctx.quadraticCurveTo(w * 0.15, h * 0.60, w * 0.20, h * 0.44);
+                ctx.closePath();
+                ctx.fill();
+
+                // 2 vệt sáng xanh ngọc neon trên mái tóc
+                function drawCyanGlowStreak(x1, y1, cx, cy, x2, y2) {
+                    ctx.save();
+                    ctx.strokeStyle = "#2dd4bf";
+                    ctx.shadowColor = "#2dd4bf";
+                    ctx.shadowBlur = w * 0.085;
+                    ctx.lineWidth = Math.max(2, w * 0.03);
+                    ctx.lineCap = "round";
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.quadraticCurveTo(cx, cy, x2, y2);
+                    ctx.stroke();
+
+                    ctx.fillStyle = "#ccfbf1";
+                    ctx.beginPath();
+                    ctx.arc(x2, y2, Math.max(1.8, w * 0.026), 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                drawCyanGlowStreak(w * 0.35, h * 0.21, w * 0.30, h * 0.33, w * 0.34, h * 0.41);
+                drawCyanGlowStreak(w * 0.24, h * 0.44, w * 0.20, h * 0.54, w * 0.23, h * 0.62);
+
+                // Vịt cao su vàng nhỏ bên cạnh
+                const dx = w * 0.77;
+                const dy = h * 0.62;
+                ctx.fillStyle = "#facc15";
+                ctx.beginPath();
+                ctx.ellipse(dx, dy + h * 0.04, w * 0.092, h * 0.062, -0.06, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(dx + w * 0.044, dy - h * 0.015, w * 0.052, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#f97316";
+                ctx.beginPath();
+                ctx.ellipse(dx + w * 0.102, dy - h * 0.01, w * 0.03, h * 0.017, 0.08, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#1e1b4b";
+                ctx.beginPath();
+                ctx.arc(dx + w * 0.058, dy - h * 0.024, Math.max(1.1, w * 0.013), 0, Math.PI * 2);
+                ctx.fill();
+
+                // Bàn tay đưa tới gần chú vịt
+                ctx.fillStyle = "#f5c4ae";
+                ctx.beginPath();
+                ctx.roundRect(w * 0.82, h * 0.33, w * 0.14, h * 0.22, w * 0.04);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function refreshAllAvatars() {
+                const nodes = document.querySelectorAll("canvas[data-samina-avt]");
+                for (let i = 0; i < nodes.length; i++) {
+                    paintSaminaAvatar(nodes[i]);
+                }
+            }
+
+            /* =================================================================
+               2. CHUYỂN CHẾ ĐỘ TỐI / SÁNG & MENU MOBILE
+               ================================================================= */
+            window.toggleThemeMode = function () {
+                const htmlEl = document.documentElement;
+                const isLight = htmlEl.classList.toggle("light-theme");
+                const iconEl = document.getElementById("theme-icon");
+                const lblEl = document.getElementById("theme-label");
+                if (iconEl) iconEl.textContent = isLight ? "☀️" : "🌙";
+                if (lblEl) lblEl.textContent = isLight ? "Sáng" : "Tối";
+            };
+
+            window.toggleMobileMenu = function () {
+                const drawer = document.getElementById("mobile-drawer");
+                if (drawer) drawer.classList.toggle("open");
+            };
+
+            window.closeMobileMenu = function () {
+                const drawer = document.getElementById("mobile-drawer");
+                if (drawer) drawer.classList.remove("open");
+            };
+
+            /* =================================================================
+               3. DANH SÁCH LỆNH ĐẦY ĐỦ THEO CÁC ẢNH SHELPE (PREFIX S)
+               ================================================================= */
+            const GROUPS = [
+                { id: "all", label: "Tất cả" },
+                { id: "start", label: "Bắt đầu" },
+                { id: "grandline", label: "Đại Hải Trình" },
+                { id: "bagshop", label: "Túi đồ, Shop & Gacha" },
+                { id: "social", label: "Xã hội & Sự kiện" },
+                { id: "gambling", label: "Cờ Bạc" }
+            ];
+
+            const ALL_COMMANDS = [
+                // Bắt đầu
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Sgianhap", desc: "Bắt đầu hành trình Đại Hải Trình." },
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Sdaily", desc: "Nhận thưởng mỗi ngày." },
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Shoso / Shs", desc: "Xem hồ sơ nhân vật và tiến độ." },
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Schiso", desc: "Nâng chỉ số chiến đấu." },
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Smap", desc: "Chọn đảo phiêu lưu." },
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Sbattle / Sb", desc: "Đánh quái phiêu lưu RPG." },
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Sboss", desc: "Kiểm tra boss bí mật Đảo Sa Mạc." },
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Sshop", desc: "Mua vũ khí và vật phẩm." },
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Schetao", desc: "Chế tạo vũ khí / trang bị." },
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Sinv", desc: "Xem túi đồ." },
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Sgacha taq", desc: "Quay trái ác quỷ (mỗi loại trái tối đa 1 bản)." },
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Sdisable / Senable", desc: "Quản trị lệnh theo kênh." },
+                { group: "start", groupLabel: "Bắt đầu", cmd: "Shelp", desc: "Mở lại bảng trợ giúp này." },
+
+                // Đại Hải Trình
+                { group: "grandline", groupLabel: "Đại Hải Trình", cmd: "Sgianhap", desc: "Bắt đầu hành trình Đại Hải Trình." },
+                { group: "grandline", groupLabel: "Đại Hải Trình", cmd: "Smap", desc: "Chọn đảo để khám phá." },
+                { group: "grandline", groupLabel: "Đại Hải Trình", cmd: "Sbaiquai", desc: "Chọn quái trên đảo." },
+                { group: "grandline", groupLabel: "Đại Hải Trình", cmd: "Sbattle / Sb / Sfight", desc: "Đánh quái nhận EXP và tiền thưởng." },
+                { group: "grandline", groupLabel: "Đại Hải Trình", cmd: "Sboss", desc: "Xem boss bí mật Đảo Sa Mạc." },
+                { group: "grandline", groupLabel: "Đại Hải Trình", cmd: "Spvp", desc: "Ghép trận PvP." },
+                { group: "grandline", groupLabel: "Đại Hải Trình", cmd: "Spvp @user", desc: "Khiêu chiến trực tiếp người chơi khác." },
+                { group: "grandline", groupLabel: "Đại Hải Trình", cmd: "Shaki", desc: "Mở khóa Haki (Level 250, hạ 400 quái)." },
+                { group: "grandline", groupLabel: "Đại Hải Trình", cmd: "Sinfo", desc: "Xem server, người chơi, lệnh và tin nhắn bot." },
+
+                // Túi đồ, Shop & Gacha
+                { group: "bagshop", groupLabel: "Túi đồ, Shop & Gacha", cmd: "Sinv [vk|taq|tp|item]", desc: "Xem túi • mỗi loại trái tối đa 1 bản." },
+                { group: "bagshop", groupLabel: "Túi đồ, Shop & Gacha", cmd: "Sshop", desc: "Xem vũ khí trong cửa hàng." },
+                { group: "bagshop", groupLabel: "Túi đồ, Shop & Gacha", cmd: "Sstock", desc: "Xem stock trái ác quỷ." },
+                { group: "bagshop", groupLabel: "Túi đồ, Shop & Gacha", cmd: "Smua <id>", desc: "Mua vũ khí theo ID." },
+                { group: "bagshop", groupLabel: "Túi đồ, Shop & Gacha", cmd: "Strangbi <id>", desc: "Trang bị kiếm hoặc đổi trang phục." },
+                { group: "bagshop", groupLabel: "Túi đồ, Shop & Gacha", cmd: "Smua taq_bang", desc: "Mua và thay trái đang dùng." },
+                { group: "bagshop", groupLabel: "Túi đồ, Shop & Gacha", cmd: "Schetao", desc: "Chế tạo vũ khí." },
+                { group: "bagshop", groupLabel: "Túi đồ, Shop & Gacha", cmd: "San taq_anh_sang", desc: "Ăn trái trong túi." },
+                { group: "bagshop", groupLabel: "Túi đồ, Shop & Gacha", cmd: "Sgacha taq", desc: "Quay trái (1 lần mỗi giờ; gacha trùng vẫn trừ tiền)." },
+                { group: "bagshop", groupLabel: "Túi đồ, Shop & Gacha", cmd: "Sgacharole / Sgachainfo", desc: "Gacha role và xem thông tin gacha." },
+
+                // Xã hội & Sự kiện
+                { group: "social", groupLabel: "Xã hội & Sự kiện", cmd: "Scauhon @user", desc: "Cầu hôn người chơi khác." },
+                { group: "social", groupLabel: "Xã hội & Sự kiện", cmd: "Smarry [@spouse]", desc: "Xem hoặc quản lý thẻ đôi." },
+                { group: "social", groupLabel: "Xã hội & Sự kiện", cmd: "Slyhon", desc: "Ly hôn." },
+                { group: "social", groupLabel: "Xã hội & Sự kiện", cmd: "Skiss @spouse / Shug @spouse", desc: "Tương tác với vợ/chồng." },
+                { group: "social", groupLabel: "Xã hội & Sự kiện", cmd: "Sgastart <10m> <số người thắng> <tên>", desc: "Tạo giveaway sự kiện." },
+                { group: "social", groupLabel: "Xã hội & Sự kiện", cmd: "Sgareroll", desc: "Chọn lại người thắng giveaway." },
+                { group: "social", groupLabel: "Xã hội & Sự kiện", cmd: "Scode <mã>", desc: "Đổi mã quà sự kiện." },
+
+                // Cờ Bạc
+                {
+                    group: "gambling",
+                    groupLabel: "Cờ Bạc",
+                    cmd: "Sbj / Sblackjack <số tiền|all>",
+                    desc: "Chơi Blackjack với Quản Trò Hải Tặc (tối thiểu 100, tối đa 25.000; mục tiêu 21 điểm, tối đa 5 lá; lá A tính 11 khi có 2 lá và tính 1 khi từ 3 lá trở lên)."
+                },
+                {
+                    group: "gambling",
+                    groupLabel: "Cờ Bạc",
+                    cmd: "Scf / Scoinflip <số tiền|all> <up/ngua>",
+                    desc: "Tung đồng xu 50/50 (up/t = úp, ngua/h = ngửa). Thắng nhận x2, thua mất tiền."
+                }
+            ];
+
+            let currentGroup = "all";
+            let currentSearch = "";
+
+            function renderGroupFilters() {
+                const el = document.getElementById("filter-pills");
+                if (!el) return;
+                el.innerHTML = GROUPS.map(function (g) {
+                    const active = g.id === currentGroup;
+                    return (
+                        '<button type="button" role="tab" aria-selected="' +
+                        (active ? "true" : "false") +
+                        '" class="filter-btn' +
+                        (active ? " active" : "") +
+                        '" onclick="setCmdGroup(\'' +
+                        g.id +
+                        "')\">" +
+                        esc(g.label) +
+                        "</button>"
+                    );
+                }).join("");
+            }
+
+            function renderCmdCards() {
+                const grid = document.getElementById("cmd-list-grid");
+                if (!grid) return;
+
+                const q = currentSearch.trim().toLowerCase();
+                const list = ALL_COMMANDS.filter(function (item) {
+                    const okGroup = currentGroup === "all" || item.group === currentGroup;
+                    const okSearch =
+                        !q ||
+                        item.cmd.toLowerCase().indexOf(q) !== -1 ||
+                        item.desc.toLowerCase().indexOf(q) !== -1 ||
+                        item.groupLabel.toLowerCase().indexOf(q) !== -1;
+                    return okGroup && okSearch;
+                });
+
+                if (list.length === 0) {
+                    grid.innerHTML =
+                        '<div class="cmd-item-card" style="grid-column:1/-1;text-align:center;">' +
+                        '<p class="cmd-item-desc">Không tìm thấy lệnh khớp từ khóa.</p>' +
+                        "</div>";
+                    return;
+                }
+
+                grid.innerHTML = list.map(function (item) {
+                    return (
+                        '<button type="button" class="cmd-item-card" onclick="copyTextValue(decodeURIComponent(\'' +
+                        encodeURIComponent(item.cmd) +
+                        "') )\">" +
+                        '<div class="cmd-card-top">' +
+                        '<code class="cmd-code-pill">' + esc(item.cmd) + "</code>" +
+                        '<span class="copy-badge">Nhấp để chép</span>' +
+                        "</div>" +
+                        '<p class="cmd-item-desc">' + esc(item.desc) + "</p>" +
+                        '<span class="cmd-item-group">' + esc(item.groupLabel) + "</span>" +
+                        "</button>"
+                    );
+                }).join("");
+            }
+
+            window.setCmdGroup = function (groupId) {
+                currentGroup = groupId;
+                renderGroupFilters();
+                renderCmdCards();
+            };
+
+            window.handleCmdSearch = function (val) {
+                currentSearch = String(val || "");
+                renderCmdCards();
+            };
+
+            /* =================================================================
+               4. XEM THỬ TRỰC TIẾP: THẺ KẾT QUẢ TRẬN CHIẾN TRÊN CANVAS (ẢNH 1)
+               ================================================================= */
+            const ENEMIES = [
+                {
+                    name: "Thợ Săn",
+                    emoji: "🎯",
+                    island: "ĐẠI HẢI TRÌNH",
+                    pHp: 256,
+                    pMaxHp: 350,
+                    eHp: 0,
+                    eMaxHp: 200,
+                    eAtk: 22,
+                    eDef: 45,
+                    eCrit: "0.0%",
+                    eSpd: 100,
+                    turns: 5,
+                    exp: "+500 EXP",
+                    coin: "+100 🪙",
+                    logs: [
+                        { who: "L3 william...", dmg: 48 },
+                        { who: "L4 Thợ Săn", dmg: 36 },
+                        { who: "L5 william...", dmg: 84 }
+                    ]
+                },
+                {
+                    name: "Lính Hải Quân",
+                    emoji: "⚓",
+                    island: "ĐẢO KHỞI ĐẦU",
+                    pHp: 274,
+                    pMaxHp: 350,
+                    eHp: 0,
+                    eMaxHp: 230,
+                    eAtk: 28,
+                    eDef: 50,
+                    eCrit: "2.0%",
+                    eSpd: 102,
+                    turns: 5,
+                    exp: "+650 EXP",
+                    coin: "+140 🪙",
+                    logs: [
+                        { who: "L3 william...", dmg: 62 },
+                        { who: "L4 Hải Quân", dmg: 28 },
+                        { who: "L5 william...", dmg: 91 }
+                    ]
+                },
+                {
+                    name: "Buggy",
+                    emoji: "🤡",
+                    island: "BIỂN SƯƠNG MÙ",
+                    pHp: 242,
+                    pMaxHp: 350,
+                    eHp: 0,
+                    eMaxHp: 270,
+                    eAtk: 34,
+                    eDef: 54,
+                    eCrit: "5.0%",
+                    eSpd: 106,
+                    turns: 6,
+                    exp: "+850 EXP",
+                    coin: "+200 🪙",
+                    logs: [
+                        { who: "L4 william...", dmg: 70 },
+                        { who: "L5 Buggy", dmg: 32 },
+                        { who: "L6 william...", dmg: 105 }
+                    ]
+                }
+            ];
+
+            let previewMode = "battle";
+            let enemyIndex = 0;
+            let battleSeedOffset = 0;
+
+            function getActiveBattleScene() {
+                const base = ENEMIES[enemyIndex % ENEMIES.length];
+                const d1 = ((battleSeedOffset * 7) % 15);
+                const d2 = ((battleSeedOffset * 5) % 10);
+                const d3 = ((battleSeedOffset * 11) % 22);
+                const pHpNow = Math.max(120, Math.min(base.pMaxHp, base.pHp - d2 + d1));
+                return {
+                    name: base.name,
+                    emoji: base.emoji,
+                    island: base.island,
+                    pName: "williamjason_09",
+                    pHp: pHpNow,
+                    pMaxHp: base.pMaxHp,
+                    pAtk: 190,
+                    pDef: 82,
+                    pCrit: "4.0%",
+                    pSpd: 100,
+                    eHp: 0,
+                    eMaxHp: base.eMaxHp,
+                    eAtk: base.eAtk,
+                    eDef: base.eDef,
+                    eCrit: base.eCrit,
+                    eSpd: base.eSpd,
+                    turns: base.turns,
+                    exp: base.exp,
+                    coin: base.coin,
+                    logs: [
+                        { who: base.logs[0].who, dmg: base.logs[0].dmg + d1 },
+                        { who: base.logs[1].who, dmg: base.logs[1].dmg + d2 },
+                        { who: base.logs[2].who, dmg: base.logs[2].dmg + d3 }
+                    ]
+                };
+            }
+
+            // Vẽ thẻ kết quả trận chiến trực quan trên Canvas mô phỏng sát ảnh 1
+            function renderBattleResultCanvas(scene) {
+                const canvas = document.getElementById("battle-result-canvas");
+                if (!canvas || typeof canvas.getContext !== "function") return;
+                const ctx = canvas.getContext("2d");
+                if (!ctx) return;
+
+                const W = 780;
+                const H = 264;
+                canvas.width = W;
+                canvas.height = H;
+
+                ctx.clearRect(0, 0, W, H);
+
+                // Nền thẻ chiến đấu
+                const cardGrad = ctx.createLinearGradient(0, 0, W, H);
+                cardGrad.addColorStop(0, "#111827");
+                cardGrad.addColorStop(0.5, "#1b1230");
+                cardGrad.addColorStop(1, "#0f172a");
+                ctx.fillStyle = cardGrad;
+                ctx.fillRect(0, 0, W, H);
+
+                ctx.strokeStyle = "rgba(192, 132, 252, 0.35)";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(1, 1, W - 2, H - 2);
+
+                // Tọa độ 3 khung: Trái (240) - Giữa (244) - Phải (240)
+                const pad = 16;
+                const gap = 14;
+                const sideW = 238;
+                const midW = W - pad * 2 - sideW * 2 - gap * 2;
+                const boxH = H - pad * 2;
+
+                function drawSideBox(x, titleText, hpNow, hpMax, stats, eq1, eq2, isEnemy) {
+                    ctx.fillStyle = "rgba(9, 13, 24, 0.85)";
+                    ctx.beginPath();
+                    ctx.roundRect(x, pad, sideW, boxH, 12);
+                    ctx.fill();
+
+                    ctx.strokeStyle = isEnemy ? "rgba(251, 191, 36, 0.32)" : "rgba(192, 132, 252, 0.35)";
+                    ctx.lineWidth = 1.2;
+                    ctx.stroke();
+
+                    // Khung chân dung nhỏ bên trái
+                    const avtX = x + 12;
+                    const avtY = pad + 14;
+                    const avtS = 54;
+                    ctx.fillStyle = isEnemy ? "#3b1d0d" : "#2e1065";
+                    ctx.beginPath();
+                    ctx.roundRect(avtX, avtY, avtS, avtS, 8);
+                    ctx.fill();
+
+                    ctx.font = "28px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillText(isEnemy ? scene.emoji : "🏴‍☠️", avtX + avtS / 2, avtY + avtS / 2 + 1);
+
+                    // Tên & thanh HP
+                    const infoX = avtX + avtS + 10;
+                    const infoW = sideW - (infoX - x) - 12;
+
+                    ctx.fillStyle = "#f8fafc";
+                    ctx.font = "700 12px 'Plus Jakarta Sans', sans-serif";
+                    ctx.textAlign = "left";
+                    ctx.textBaseline = "top";
+                    ctx.fillText(titleText, infoX, pad + 15);
+
+                    ctx.fillStyle = isEnemy ? "#fb7185" : "#4ade80";
+                    ctx.font = "700 10px monospace";
+                    ctx.fillText("HP " + hpNow + "/" + hpMax, infoX, pad + 35);
+
+                    // Thanh HP bar
+                    const barY = pad + 50;
+                    ctx.fillStyle = "#1e293b";
+                    ctx.beginPath();
+                    ctx.roundRect(infoX, barY, infoW, 10, 5);
+                    ctx.fill();
+
+                    const ratio = hpMax > 0 ? Math.max(0, Math.min(1, hpNow / hpMax)) : 0;
+                    if (ratio > 0) {
+                        ctx.fillStyle = isEnemy ? "#ef4444" : "#22c55e";
+                        ctx.beginPath();
+                        ctx.roundRect(infoX, barY, Math.max(6, infoW * ratio), 10, 5);
+                        ctx.fill();
+                    }
+
+                    // 4 ô chỉ số ATK / DEF / CRIT / SPD
+                    const statY = pad + 82;
+                    const cellW = (infoW + (avtS + 10)) / 4 - 4;
+                    const keys = ["ATK", "DEF", "CRIT", "SPD"];
+                    for (let i = 0; i < 4; i++) {
+                        const cx = x + 12 + i * (cellW + 5);
+                        ctx.fillStyle = "rgba(15, 23, 42, 0.95)";
+                        ctx.beginPath();
+                        ctx.roundRect(cx, statY, cellW, 44, 7);
+                        ctx.fill();
+
+                        ctx.fillStyle = "#94a3b8";
+                        ctx.font = "700 9px monospace";
+                        ctx.textAlign = "center";
+                        ctx.fillText(keys[i], cx + cellW / 2, statY + 7);
+
+                        ctx.fillStyle = "#f8fafc";
+                        ctx.font = "700 11px monospace";
+                        ctx.fillText(String(stats[i]), cx + cellW / 2, statY + 23);
+                    }
+
+                    // 2 ô trang bị dưới cùng
+                    const eqY = pad + 144;
+                    const eqW = (sideW - 24 - 8) / 2;
+                    [eq1, eq2].forEach(function (label, idx) {
+                        const ex = x + 12 + idx * (eqW + 8);
+                        ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+                        ctx.beginPath();
+                        ctx.roundRect(ex, eqY, eqW, 56, 8);
+                        ctx.fill();
+
+                        ctx.fillStyle = "#94a3b8";
+                        ctx.font = "700 9px monospace";
+                        ctx.textAlign = "center";
+                        ctx.fillText(idx === 0 ? "VŨ KHÍ" : "TRÁI ÁC QUỶ", ex + eqW / 2, eqY + 10);
+
+                        ctx.fillStyle = "#e2e8f0";
+                        ctx.font = "700 11px monospace";
+                        ctx.fillText(label, ex + eqW / 2, eqY + 30);
+                    });
+                }
+
+                // Khung trái: Người chơi
+                drawSideBox(
+                    pad,
+                    scene.pName,
+                    scene.pHp,
+                    scene.pMaxHp,
+                    [scene.pAtk, scene.pDef, scene.pCrit, scene.pSpd],
+                    "⚔️ Vũ khí",
+                    "🍎 ?",
+                    false
+                );
+
+                // Khung giữa: Kết quả, 3 lượt đánh gần nhất, Phần thưởng
+                const midX = pad + sideW + gap;
+                ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+                ctx.beginPath();
+                ctx.roundRect(midX, pad, midW, boxH, 12);
+                ctx.fill();
+
+                ctx.strokeStyle = "rgba(216, 180, 254, 0.35)";
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#d8b4fe";
+                ctx.font = "700 11px 'Plus Jakarta Sans', sans-serif";
+                ctx.fillText(scene.island, midX + midW / 2, pad + 14);
+
+                ctx.fillStyle = "#4ade80";
+                ctx.font = "700 15px 'Space Grotesk', sans-serif";
+                ctx.fillText("CHIẾN THẮNG", midX + midW / 2, pad + 31);
+
+                ctx.fillStyle = "#94a3b8";
+                ctx.font = "700 10px monospace";
+                ctx.fillText("3 LƯỢT GẦN NHẤT", midX + midW / 2, pad + 56);
+
+                // Hộp 3 lượt đánh gần nhất
+                const logBoxX = midX + 10;
+                const logBoxY = pad + 72;
+                const logBoxW = midW - 20;
+                ctx.fillStyle = "rgba(2, 6, 23, 0.78)";
+                ctx.beginPath();
+                ctx.roundRect(logBoxX, logBoxY, logBoxW, 82, 8);
+                ctx.fill();
+
+                scene.logs.slice(-3).forEach(function (entry, idx) {
+                    const ly = logBoxY + 12 + idx * 24;
+                    ctx.textAlign = "left";
+                    ctx.fillStyle = "#e2e8f0";
+                    ctx.font = "600 11px monospace";
+                    ctx.fillText(entry.who, logBoxX + 8, ly);
+
+                    ctx.textAlign = "right";
+                    ctx.fillStyle = "#fde047";
+                    ctx.font = "700 11px monospace";
+                    ctx.fillText(entry.dmg + " dame", logBoxX + logBoxW - 8, ly);
+                });
+
+                // Phần thưởng
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#94a3b8";
+                ctx.font = "700 10px monospace";
+                ctx.fillText("PHẦN THƯỞNG", midX + midW / 2, pad + 168);
+
+                ctx.fillStyle = "#4ade80";
+                ctx.font = "700 12px monospace";
+                ctx.fillText(scene.exp, midX + midW / 2 - 44, pad + 190);
+
+                ctx.fillStyle = "#fbbf24";
+                ctx.fillText(scene.coin, midX + midW / 2 + 44, pad + 190);
+
+                // Khung phải: Đối thủ
+                const rightX = midX + midW + gap;
+                drawSideBox(
+                    rightX,
+                    scene.name,
+                    scene.eHp,
+                    scene.eMaxHp,
+                    [scene.eAtk, scene.eDef, scene.eCrit, scene.eSpd],
+                    "Không có",
+                    "Không có",
+                    true
+                );
+            }
+
+            function renderPreviewBody() {
+                const body = document.getElementById("preview-discord-body");
+                const simControls = document.getElementById("battle-sim-controls");
+                const tabBattle = document.getElementById("tab-battle");
+                const tabHelp = document.getElementById("tab-help");
+                if (!body) return;
+
+                if (previewMode === "help") {
+                    if (simControls) simControls.style.display = "none";
+                    if (tabBattle) tabBattle.classList.remove("active");
+                    if (tabHelp) tabHelp.classList.add("active");
+
+                    body.innerHTML =
+                        '<div class="chat-line">' +
+                        '<div class="user-bubble-avt">Đ</div>' +
+                        '<div class="chat-body">' +
+                        '<div class="chat-author-row">' +
+                        '<span class="chat-user-name">Trần Thanh Độ</span>' +
+                        '<span class="chat-role-badge">🌸 TUẤT</span>' +
+                        '<span class="chat-time">17:25</span>' +
+                        "</div>" +
+                        '<p class="chat-cmd-text">Shelp</p>' +
+                        "</div>" +
+                        "</div>" +
+                        '<div class="chat-line">' +
+                        '<canvas data-samina-avt width="76" height="76" aria-label="Avatar Samina" class="avatar-circle-sm"></canvas>' +
+                        '<div class="chat-body">' +
+                        '<div class="chat-author-row">' +
+                        '<span class="chat-bot-name">Samina</span>' +
+                        '<span class="chat-app-badge">✓ APP</span>' +
+                        '<span class="chat-time">17:25</span>' +
+                        "</div>" +
+                        '<div class="discord-embed-card" style="border-left-color:#a855f7;">' +
+                        '<div style="font-weight:800;font-size:1rem;margin-bottom:4px;">📖 HƯỚNG DẪN LỆNH</div>' +
+                        '<div style="font-size:0.84rem;color:#d8b4fe;margin-bottom:10px;">Tiền tố lệnh: <strong>S</strong> • Chọn mục bên dưới.</div>' +
+                        '<div style="font-size:0.84rem;line-height:1.65;">' +
+                        "• <code>Sgianhap</code> — bắt đầu hành trình Đại Hải Trình<br>" +
+                        "• <code>Sdaily</code> — nhận thưởng mỗi ngày • <code>Shoso / Shs</code> — xem hồ sơ • <code>Schiso</code> — nâng chỉ số<br>" +
+                        "• <code>Smap</code> — chọn đảo • <code>Sbattle / Sb / Sfight</code> — đánh quái • <code>Sboss</code> — boss bí mật Đảo Sa Mạc<br>" +
+                        "• <code>Sshop / Sstock / Smua / Strangbi / Schetao / San</code> — cửa hàng, trang bị &amp; trái ác quỷ<br>" +
+                        "• <code>Sgacha taq / Sgacharole / Sgachainfo</code> — quay gacha • <code>Spvp / Shaki / Sinfo</code> — PvP &amp; Haki<br>" +
+                        "• <code>Scauhon / Smarry / Slyhon / Skiss / Shug / Sgastart / Sgareroll / Scode</code> — xã hội &amp; sự kiện<br>" +
+                        "• <code>Sbj / Sblackjack</code> &amp; <code>Scf / Scoinflip</code> — cờ bạc giải trí" +
+                        "</div>" +
+                        "</div>" +
+                        "</div>" +
+                        "</div>";
+
+                    refreshAllAvatars();
+                    return;
+                }
+
+                if (simControls) simControls.style.display = "flex";
+                if (tabBattle) tabBattle.classList.add("active");
+                if (tabHelp) tabHelp.classList.remove("active");
+
+                const scene = getActiveBattleScene();
+
+                body.innerHTML =
+                    '<div class="chat-line">' +
+                    '<div class="user-bubble-avt">Đ</div>' +
+                    '<div class="chat-body">' +
+                    '<div class="chat-author-row">' +
+                    '<span class="chat-user-name">Trần Thanh Độ</span>' +
+                    '<span class="chat-role-badge">🌸 TUẤT</span>' +
+                    '<span class="chat-time">17:30</span>' +
+                    "</div>" +
+                    '<p class="chat-cmd-text">Sb</p>' +
+                    "</div>" +
+                    "</div>" +
+                    '<div class="chat-line">' +
+                    '<canvas data-samina-avt width="76" height="76" aria-label="Avatar Samina" class="avatar-circle-sm"></canvas>' +
+                    '<div class="chat-body">' +
+                    '<div class="chat-author-row">' +
+                    '<span class="chat-bot-name">Samina</span>' +
+                    '<span class="chat-app-badge">✓ APP</span>' +
+                    '<span class="chat-time">17:30</span>' +
+                    "</div>" +
+                    '<div class="discord-embed-card">' +
+                    '<div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.9rem;margin-bottom:8px;">' +
+                    '<canvas data-samina-avt width="48" height="48" aria-label="Mini Avatar" style="width:22px;height:22px;border-radius:999px;border:1px solid #d8b4fe;"></canvas>' +
+                    "<span>" + esc(scene.pName) + " đang chiến đấu</span>" +
+                    "</div>" +
+                    '<div style="font-weight:700;font-size:0.9rem;">Trần Thanh Độ</div>' +
+                    '<div style="font-family:monospace;font-size:0.8rem;color:#e5e7eb;margin:2px 0 8px;">? • ? • ?</div>' +
+                    '<div style="font-weight:700;font-size:0.9rem;">' + esc(scene.name) + "</div>" +
+                    '<div style="font-family:monospace;font-size:0.8rem;color:#e5e7eb;margin:2px 0 10px;">' + esc(scene.emoji) + "</div>" +
+                    '<div class="battle-canvas-wrap">' +
+                    '<canvas id="battle-result-canvas" class="battle-canvas-el" aria-label="Thẻ kết quả trận chiến"></canvas>' +
+                    "</div>" +
+                    '<div class="battle-log-box">' +
+                    "Diễn biến gần nhất: <strong>" +
+                    esc(scene.logs[0].who) +
+                    "</strong> (" + scene.logs[0].dmg + " dame) • <strong>" +
+                    esc(scene.logs[1].who) +
+                    "</strong> (" + scene.logs[1].dmg + " dame) • <strong>" +
+                    esc(scene.logs[2].who) +
+                    "</strong> (" + scene.logs[2].dmg + " dame) • Thưởng <strong>" +
+                    esc(scene.exp) + "</strong> &amp; <strong>" + esc(scene.coin) + "</strong>." +
+                    "</div>" +
+                    '<div class="battle-win-summary">Đã thắng với ' + scene.turns + " lượt</div>" +
+                    "</div>" +
+                    "</div>" +
+                    "</div>";
+
+                refreshAllAvatars();
+                renderBattleResultCanvas(scene);
+            }
+
+            window.switchPreviewMode = function (mode) {
+                previewMode = mode === "help" ? "help" : "battle";
+                renderPreviewBody();
+            };
+
+            window.cycleEnemyTarget = function () {
+                enemyIndex = (enemyIndex + 1) % ENEMIES.length;
+                battleSeedOffset += 1;
+                previewMode = "battle";
+                renderPreviewBody();
+                showToast("Đã đổi đối thủ sang: " + ENEMIES[enemyIndex].name);
+            };
+
+            window.replayBattleSimulation = function () {
+                battleSeedOffset += 1;
+                previewMode = "battle";
+                renderPreviewBody();
+                showToast("Đã chạy lại mô phỏng trận chiến Sb / Sbattle");
+            };
+
+            /* =================================================================
+               5. MODAL TOS & PRIVACY POLICY, SAO CHÉP & TOAST
+               ================================================================= */
+            window.openPolicyModal = function (type) {
+                const modal = document.getElementById("policy-modal");
+                const title = document.getElementById("policy-modal-title");
+                const body = document.getElementById("policy-modal-body");
+                if (!modal || !title || !body) return;
+
+                if (type === "privacy") {
+                    title.textContent = "Chính Sách Quyền Riêng Tư (Privacy Policy)";
+                    body.innerHTML =
+                        "<p>Samina chỉ thu thập và lưu trữ dữ liệu tối thiểu cần thiết cho tính năng RPG và giải trí trên Discord:</p>" +
+                        "<ul>" +
+                        "<li><strong>Dữ liệu tài khoản &amp; RPG:</strong> ID người dùng Discord, cấp độ, chỉ số, trang bị/vũ khí, Trái Ác Quỷ, tiến độ đảo/Boss/Haki, trạng thái hôn nhân và lịch sử chơi.</li>" +
+                        "<li><strong>Không lạm dụng dữ liệu:</strong> Không bán hoặc chia sẻ dữ liệu người dùng trái phép.</li>" +
+                        "<li><strong>Xóa dữ liệu:</strong> Liên hệ quản trị viên bot để yêu cầu xóa dữ liệu hồ sơ gắn với ID Discord của bạn.</li>" +
+                        "</ul>";
+                } else {
+                    title.textContent = "Điều Khoản Sử Dụng (Terms of Service)";
+                    body.innerHTML =
+                        "<p>Khi sử dụng Samina (tiền tố <strong>S</strong>), người dùng và quản trị viên máy chủ đồng ý:</p>" +
+                        "<ul>" +
+                        "<li>Tuân thủ đầy đủ Discord Terms of Service và Discord Developer Policy.</li>" +
+                        "<li>Không dùng selfbot, script tự động, spam hoặc khai thác lỗi hệ thống RPG/gacha/minigame.</li>" +
+                        "<li>Tiền thưởng và vật phẩm trong game chỉ có giá trị giải trí ảo trong hệ thống bot.</li>" +
+                        "</ul>";
+                }
+
+                modal.classList.add("open");
+            };
+
+            window.closePolicyModal = function () {
+                const modal = document.getElementById("policy-modal");
+                if (modal) modal.classList.remove("open");
+            };
+
+            window.handleModalBackdrop = function (event) {
+                if (event.target && event.target.id === "policy-modal") {
+                    window.closePolicyModal();
+                }
+            };
+
+            window.copyTextValue = function (txt) {
+                const val = String(txt || "");
+                let ok = false;
+                try {
+                    const area = document.createElement("textarea");
+                    area.value = val;
+                    area.setAttribute("readonly", "");
+                    area.style.position = "fixed";
+                    area.style.left = "-9999px";
+                    document.body.appendChild(area);
+                    area.select();
+                    ok = document.execCommand("copy");
+                    document.body.removeChild(area);
+                } catch (err) {
+                    ok = false;
+                }
+                if (!ok && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                    navigator.clipboard.writeText(val).catch(function () {});
+                }
+                showToast("Đã sao chép: " + val);
+            };
+
+            let toastTimer = null;
+            function showToast(message) {
+                const el = document.getElementById("toast-msg");
+                if (!el) return;
+                el.textContent = String(message || "");
+                el.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    el.classList.remove("show");
+                }, 2200);
+            }
+
+            function esc(str) {
+                return String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    window.closePolicyModal();
+                    window.closeMobileMenu();
+                }
+            });
+
+            // Khởi tạo trang
+            const yearNode = document.getElementById("current-year");
+            if (yearNode) {
+                yearNode.textContent = String(new Date().getFullYear());
+            }
+
+            refreshAllAvatars();
+            renderGroupFilters();
+            renderCmdCards();
+            renderPreviewBody();
+        })();
+    </script>
+</body>
+</html>
